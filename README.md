@@ -7,209 +7,200 @@
                            ╚═╝      ╚═╝   ╚══════╝ ╚══════╝ ╚═════╝╚═╝  ╚═╝╚═╝  ╚═══╝
 ```
 
-#  Análisis de TTL para Diagnóstico y Seguridad de Redes
+# TTL Analysis for Network Diagnostics and Security
 ---
 
-## 📡 ¿Qué es el TTL y por qué es importante?
+## 📡 What is TTL and why is it important?
 
-**TTL (Time To Live)** es un valor incluido en los paquetes IP que indica el **número máximo de saltos (routers)** que puede atravesar un paquete antes de ser descartado.
+**TTL (Time To Live)** is a value included in IP packets that indicates the **maximum number of hops (routers)** a packet can traverse before being discarded.
 
-👉 Su objetivo principal es **evitar bucles infinitos en la red** cuando existen errores de routing.
-
----
-
-## 🔍 TTL en el comando `ping`
-
-Al ejecutar `ping`, obtenemos tres valores clave:
-
-- **Bytes** → Tamaño del paquete enviado/recibido
-- **Time** → Tiempo de ida y vuelta (latencia)
-- **TTL** → Saltos restantes del paquete
-
-### 📌 Ejemplo práctico
-
-```
-Haciendo ping a google.com [142.250.185.14] con 32 bytes de datos:
-Respuesta desde 142.250.185.14: bytes=32 tiempo=14ms TTL=117
-Respuesta desde 142.250.185.14: bytes=32 tiempo=14ms TTL=117
-Respuesta desde 142.250.185.14: bytes=32 tiempo=15ms TTL=117
-Respuesta desde 142.250.185.14: bytes=32 tiempo=14ms TTL=117
-```
-
-### 📊 Estadísticas del ping
-
-```
-Paquetes: enviados = 4, recibidos = 4, perdidos = 0 (0% perdidos)
-Mínimo = 14ms | Máximo = 15ms | Media = 14ms
-```
+👉 Its main purpose is to **prevent infinite routing loops** when routing errors exist.
 
 ---
 
-## 🧮 ¿Cómo se calcula el TTL?
+## 🔍 TTL in the `ping` command
 
-Cada sistema operativo define un **TTL inicial**:
+When running `ping`, we obtain three key values:
 
-- Windows → 128
-- Linux / macOS → 64
-- Routers → 255
+- **Bytes** → Size of the sent/received packet  
+- **Time** → Round-trip time (latency)  
+- **TTL** → Remaining hops of the packet  
 
-📉 Cada router que atraviesa el paquete **resta 1 al TTL**.
+### 📌 Practical example
 
-Ejemplo:
+Pinging google.com [142.250.185.14] with 32 bytes of data:
+Reply from 142.250.185.14: bytes=32 time=14ms TTL=117
+Reply from 142.250.185.14: bytes=32 time=14ms TTL=117
+Reply from 142.250.185.14: bytes=32 time=15ms TTL=117
+Reply from 142.250.185.14: bytes=32 time=14ms TTL=117
 
-```
-TTL inicial: 128
-TTL recibido: 117
-Saltos realizados: 11 routers
-```
 
----
+### 📊 Ping statistics
 
-## 🧠 ¿Para qué sirve analizar el TTL?
+Packets: sent = 4, received = 4, lost = 0 (0% loss)
+Minimum = 14ms | Maximum = 15ms | Average = 14ms
 
-### 🔁 Evitar bucles en la red
-- Impide que los paquetes circulen indefinidamente.
-
-### 🗺️ Medir distancia de red
-- Estima cuántos routers hay hasta el destino.
-
-### 🚨 Diagnóstico de rutas anómalas
-- TTL extraño puede indicar NAT, túneles o mala configuración.
-
-### 🧭 Base de `traceroute / tracert`
-- Permite mapear el camino completo hacia un host.
-
-### 🕵️ Detección de intermediarios
-- Proxies, VPNs o firewalls pueden alterar el TTL esperado.
-
-### 🖥️ Estimación básica del sistema operativo (orientativo)
-
-```
-100–128 → 🖥️ Probablemente Windows
-50–64   → 🐧 Probablemente Linux / Unix / macOS
-200–255 → 📡 Router o dispositivo de red
-```
-
-### 🔐 Señal ligera de seguridad
-- Algunos firewalls usan TTL para filtrar tráfico sospechoso.
 
 ---
 
-## ⚠️ Aclaraciones importantes
+## 🧮 How is TTL calculated?
 
-❌ TTL **NO** es tiempo
-❌ TTL **NO** es velocidad
-❌ TTL **NO** es calidad de conexión
+Each operating system defines an **initial TTL**:
 
-✔️ Combinado con `ping` y `tracert` es una **herramienta potente de diagnóstico y análisis de red**.
+- Windows → 128  
+- Linux / macOS → 64  
+- Routers → 255  
+
+📉 Each router the packet passes through **subtracts 1 from the TTL**.
+
+Example:
+
+Initial TTL: 128
+Received TTL: 117
+Hops taken: 11 routers
+
 
 ---
 
-## 🔎 TTL en `ping` vs `tracert`
+## 🧠 What is TTL analysis used for?
+
+### 🔁 Preventing network loops
+- Stops packets from circulating indefinitely.
+
+### 🗺️ Measuring network distance
+- Estimates how many routers exist between you and the destination.
+
+### 🚨 Diagnosing anomalous routes
+- Unusual TTL values may indicate NAT, tunnels, or misconfiguration.
+
+### 🧭 Basis of `traceroute / tracert`
+- Allows mapping the full path to a host.
+
+### 🕵️ Detecting intermediaries
+- Proxies, VPNs, or firewalls may alter the expected TTL.
+
+### 🖥️ Basic operating system estimation (indicative)
+
+100–128 → 🖥️ Likely Windows
+50–64 → 🐧 Likely Linux / Unix / macOS
+200–255 → 📡 Router or network device
+
+
+### 🔐 Lightweight security signal
+- Some firewalls use TTL to filter suspicious traffic.
+
+---
+
+## ⚠️ Important clarifications
+
+❌ TTL is **NOT** time  
+❌ TTL is **NOT** speed  
+❌ TTL is **NOT** connection quality  
+
+✔️ Combined with `ping` and `tracert`, it is a **powerful network diagnostic and analysis tool**.
+
+---
+
+## 🔎 TTL in `ping` vs `tracert`
 
 ### `ping`
 
-```
-Respuesta desde 142.250.190.46: bytes=32 tiempo=14ms TTL=117
-```
+Reply from 142.250.190.46: bytes=32 time=14ms TTL=117
+
 
 ### `tracert`
 
-```
-Traza a google.com [142.250.190.46] sobre un máximo de 30 saltos:
+Tracing route to google.com [142.250.190.46] over a maximum of 30 hops:
 
-1   1 ms   1 ms   1 ms   192.168.1.1
-2  10 ms   9 ms  11 ms   100.64.0.1
-3  14 ms  14 ms  14 ms   142.250.190.46
-```
+1 1 ms 1 ms 1 ms 192.168.1.1
+2 10 ms 9 ms 11 ms 100.64.0.1
+3 14 ms 14 ms 14 ms 142.250.190.46
 
-📌 `ping` muestra el TTL restante
-📌 `tracert` muestra **cada salto intermedio**
 
----
-
-## 🛠️ TTLScan — Herramienta de Análisis TTL
-
-TTLScan es una herramienta ligera para analizar TTL y generar una **ficha técnica de diagnóstico**.
-
-### 📋 Ficha de análisis TTL
-
-- Destino / IP analizada
-- TTL obtenido
-- TTL inicial estimado
-- Número de saltos
-- Distancia estimada
-- Ruta normal o anómala
-- Posibles problemas de routing
-- NAT / Proxy / VPN detectado
-- Sistema operativo probable
-- Uso de túneles
-- Comportamiento del TTL
-- Riesgo o indicio de seguridad
-- Herramienta utilizada
-- Observaciones adicionales
+📌 `ping` shows the remaining TTL  
+📌 `tracert` shows **each intermediate hop**
 
 ---
 
-## 📦 Requisitos
+## 🛠️ TTLScan — TTL Analysis Tool
 
-- Python 3
+TTLScan is a lightweight tool to analyze TTL and generate a **technical diagnostic report**.
+
+### 📋 TTL analysis report
+
+- Destination / analyzed IP  
+- Observed TTL  
+- Estimated initial TTL  
+- Number of hops  
+- Estimated distance  
+- Normal or anomalous route  
+- Possible routing issues  
+- NAT / Proxy / VPN detected  
+- Probable operating system  
+- Tunnel usage  
+- TTL behavior  
+- Risk or security indication  
+- Tool used  
+- Additional observations  
+
+---
+
+## 📦 Requirements
+
+- Python 3  
 - `reportlab`
 
-```
 pip install reportlab
-```
 
-(Solo necesario en Windows para generación de reportes)
 
----
-## 🪟 Instalación en Windows
-
-✔️ Ejecutar el instalador `.exe`
-
-![Vista de la GUI](windows/uso1.png)
-
+(Only required on Windows for report generation)
 
 ---
 
-## 🐧 Instalación en Linux
+## 🪟 Installation on Windows
 
-### 🛠️ Paso a paso
+✔️ Run the `.exe` installer  
 
-1️⃣ Dar permisos al instalador
-```
+![GUI view](windows/uso1.png)
+
+---
+
+## 🐧 Installation on Linux
+
+### 🛠️ Step by step
+
+1️⃣ Grant execution permissions
 chmod +x install.sh
-```
 
-2️⃣ Ejecutar como root
-```
+
+2️⃣ Run as root
 sudo ./install.sh
-```
+
 
 ---
 
-## 🚀 Uso
+## 🚀 Usage
 
-### Analizar una IP o dominio
+### Analyze an IP or domain
 ```
 ttlscan google.com
 ```
-![Vista de la SHELL](ruta/a/tu-imagen.png)
 
-### Modo interactivo
+![Shell view](ruta/a/tu-imagen.png)
+
+### Interactive mode
 ```
 ttlscan
 ```
 
 ---
 
-## 🧹 Desinstalación manual
-
+## 🧹 Manual uninstallation
 ```
 sudo rm /usr/local/bin/ttlscan
 ```
 
 ---
 
-🧠 *TTLScan no es hacking, es **conocimiento de red aplicado***
+🧠 *TTLScan is not hacking — it’s **applied networking knowledge*** 
 
