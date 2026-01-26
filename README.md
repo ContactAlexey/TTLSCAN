@@ -200,7 +200,7 @@ sudo ./installer.sh
 ttlscan google.com
 ```
 
-![Shell view](ruta/a/tu-imagen.png)
+![Shell view](linux/uso2.PNG)
 
 ### Interactive mode
 ```
