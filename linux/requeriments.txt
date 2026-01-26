@@ -1,0 +1,4 @@
+# TTL SCAN - CLI Tool
+# Kali Linux compatible
+# Python 3.9+
+# No external dependencies required
