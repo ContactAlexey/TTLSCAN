@@ -1,5 +1,3 @@
-# 🧠 TTLScan — Análisis de TTL para Diagnóstico y Seguridad de Redes
-
 ```
                                     ████████╗████████╗██╗      ███████╗ ██████╗ █████╗ ███╗   ██╗
                                     ╚══██╔══╝╚══██╔══╝██║      ██╔════╝██╔════╝██╔══██╗████╗  ██║
@@ -9,6 +7,7 @@
                                        ╚═╝      ╚═╝   ╚══════╝ ╚══════╝ ╚═════╝╚═╝  ╚═╝╚═╝  ╚═══╝
 ```
 
+#  Análisis de TTL para Diagnóstico y Seguridad de Redes
 ---
 
 ## 📡 ¿Qué es el TTL y por qué es importante?
