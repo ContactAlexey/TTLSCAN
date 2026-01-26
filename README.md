@@ -167,7 +167,7 @@ pip install reportlab
 
 ✔️ Ejecutar el instalador `.exe`
 
-![Vista de la GUI](ruta/a/tu-imagen.png)
+![Vista de la GUI](windows/uso1.png)
 
 
 ---
