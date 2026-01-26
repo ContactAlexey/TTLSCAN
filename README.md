@@ -169,12 +169,26 @@ pip install reportlab
 
 ### 🛠️ Step by step
 
+1️⃣ **Clone the repository**
+
+   First, clone the repository using `git`:
+
+   ```bash
+   git clone <URL_DEL_REPOSITORIO>
+   cd <NOMBRE_DEL_REPOSITORIO>
+  ```
 1️⃣ Grant execution permissions
+
+```
 chmod +x install.sh
+```
 
 
 2️⃣ Run as root
+
+```
 sudo ./install.sh
+```
 
 
 ---
