@@ -174,20 +174,20 @@ pip install reportlab
    First, clone the repository using `git`:
 
    ```bash
-   git clone <https://github.com/ContactAlexey/TTL_SCAN.git>
-   cd <TTL_SCAN>
+   git clone https://github.com/ContactAlexey/TTL_SCAN.git
+   cd ../ttlscan/linux
   ```
 1️⃣ Grant execution permissions
 
 ```
-chmod +x install.sh
+chmod +x installer.sh
 ```
 
 
 2️⃣ Run as root
 
 ```
-sudo ./install.sh
+sudo ./installer.sh
 ```
 
 
